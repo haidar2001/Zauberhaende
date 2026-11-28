@@ -352,7 +352,11 @@ export default function HomePage() {
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
               Unsere Änderungsschneiderei in <strong className="text-accent">Alfter</strong> ist zentral gelegen und
               damit der ideale Anlaufpunkt für Kund*innen aus <strong className="text-accent">Bonn</strong>,{" "}
-              <strong className="text-accent">Bornheim</strong> und der gesamten Region.
+              <strong className="text-accent">Bornheim</strong> und der gesamten Region – besonders schnell aus{" "}
+              <Link href="/aenderungsschneiderei-bonn" className="text-accent font-semibold hover:underline">
+                Bonn-Duisdorf und Hardtberg
+              </Link>
+              .
             </p>
             <p className="text-muted-foreground text-lg mt-4">
               Ob mit <strong className="text-accent">Bus, Bahn oder Auto</strong> – von Bonn aus erreichen Sie uns in
@@ -391,9 +395,9 @@ export default function HomePage() {
                   </Link>
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Nur 14 Minuten mit öffentlichen
+                  Duisdorf &amp; Hardtberg direkt nebenan,
                   <br />
-                  Verkehrsmitteln entfernt
+                  Innenstadt ca. 14 Min. mit Bus &amp; Bahn
                 </p>
               </CardContent>
             </Card>

@@ -15,7 +15,12 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/startseite", destination: "/", permanent: true }]
+    return [
+      { source: "/startseite", destination: "/", permanent: true },
+      // Alte bzw. falsch verlinkte Adressen der Datenschutzerklärung
+      { source: "/datenschutzerkl%C3%A4rung", destination: "/datenschutz", permanent: true },
+      { source: "/datenschutzerklaerung", destination: "/datenschutz", permanent: true },
+    ]
   },
   async headers() {
     return [
