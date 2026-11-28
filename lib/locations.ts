@@ -57,19 +57,19 @@ export const locations: LocationPage[] = [
   {
     slug: "aenderungsschneiderei-bonn",
     city: "Bonn",
-    title: "Änderungsschneiderei für Bonn – direkt nebenan in Alfter",
+    title: "Änderungsschneiderei für Bonn-Duisdorf – direkt nebenan in Alfter",
     description:
-      "Ihre Änderungsschneiderei direkt an der Bonner Stadtgrenze: Hosen kürzen, Kleider ändern, Reparaturen, Reinigung. Ohne Termin, Parkplätze vor der Tür.",
-    h1: "Änderungsschneiderei für Bonn – direkt nebenan in Alfter",
+      "Änderungsschneiderei für Bonn-Duisdorf, Hardtberg & Lengsdorf – direkt nebenan in Alfter: Hosen kürzen, Reparaturen, Reinigung. Ohne Termin, Parkplätze vor der Tür.",
+    h1: "Änderungsschneiderei für Bonn-Duisdorf, Hardtberg & ganz Bonn – direkt nebenan in Alfter",
     intro:
-      "Sie suchen eine Änderungsschneiderei in Bonn? Zauberhände liegt direkt an der Stadtgrenze in Alfter – mit Bus, Bahn oder Auto nur rund 14 Minuten entfernt.",
+      "Sie suchen eine Änderungsschneiderei in Bonn-Duisdorf, Hardtberg oder Lengsdorf? Zauberhände liegt direkt hinter der Bonner Stadtgrenze in Alfter – aus dem Bonner Westen sind Sie in wenigen Minuten bei uns, aus der Innenstadt mit Bus, Bahn oder Auto in rund 14 Minuten.",
     arrival:
       "Von Bonn aus erreichen Sie uns mit öffentlichen Verkehrsmitteln in etwa 14 Minuten. Mit dem Auto parken Sie direkt vor dem Geschäft – ohne Parkplatzsuche in der Innenstadt.",
     districts: ["Duisdorf", "Hardtberg", "Lengsdorf", "Brüser Berg", "Endenich", "Bonn-Zentrum"],
     districtsText: "Besonders schnell sind Sie bei uns aus den westlichen Bonner Stadtteilen:",
     sections: [
       {
-        heading: "Aus dem Bonner Westen schnell bei uns",
+        heading: "Ihre Schneiderei für Duisdorf und Hardtberg",
         text: "Unsere Schneiderei liegt direkt hinter der Bonner Stadtgrenze. Aus Duisdorf, Lengsdorf, Hardtberg oder vom Brüser Berg sind Sie oft schneller bei uns als in der Bonner Innenstadt – und parken direkt vor dem Geschäft statt im Parkhaus. Einen Termin brauchen Sie nicht.",
       },
       {
@@ -82,6 +82,11 @@ export const locations: LocationPage[] = [
       },
     ],
     faqs: [
+      {
+        question: "Gibt es eine Änderungsschneiderei in der Nähe von Bonn-Duisdorf?",
+        answer:
+          "Ja – Zauberhände liegt direkt nebenan in Alfter, in der Holzgasse 13a, nur wenige Minuten von Duisdorf, Lengsdorf und Hardtberg entfernt. Sie können ohne Termin vorbeikommen und direkt vor dem Geschäft parken.",
+      },
       {
         question: "Wie komme ich aus Bonn zu Ihnen?",
         answer:
