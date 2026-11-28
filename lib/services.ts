@@ -256,22 +256,26 @@ export const services: ServicePage[] = [
   {
     slug: "textilreinigung",
     name: "Textilreinigung",
-    title: "Textilreinigung & Reinigungsannahme in Alfter",
+    title: "Textilreinigung & Teppichreinigung in Alfter bei Bonn",
     description:
-      "Reinigungsannahme in Alfter bei Bonn & Bornheim: Anzüge, Kleider, Hemden, Leder, Brautkleider und mehr. Ohne Termin abgeben.",
-    h1: "Textilreinigung in Alfter bei Bonn & Bornheim",
+      "Textil- und Teppichreinigung in Alfter bei Bonn & Bornheim: Teppiche, Anzüge, Kleider, Hemden, Leder und Brautkleider einfach ohne Termin bei uns abgeben.",
+    h1: "Textilreinigung & Teppichreinigung in Alfter bei Bonn & Bornheim",
     intro:
-      "Geben Sie Ihre Kleidung bei uns in Alfter zur Reinigung ab – ganz ohne Termin. Wir nehmen Alltagskleidung genauso an wie empfindliche Stücke.",
+      "Geben Sie Ihre Kleidung und Ihre Teppiche bei uns in Alfter zur Reinigung ab – ganz ohne Termin. Wir nehmen Alltagskleidung genauso an wie empfindliche Stücke.",
     details: [
       "Anzüge, Kleider, Hemden, Blusen und Hosen",
       "Leder und Wildleder",
       "Brautkleider",
-      "Teppiche",
+      "Teppiche und Läufer",
     ],
     sections: [
       {
         heading: "So funktioniert unsere Reinigungsannahme",
         text: "Sie geben Ihre Kleidung während unserer Öffnungszeiten bei uns im Geschäft in Alfter ab. Wir nehmen die Stücke sorgfältig auf, geben sie an unsere Partner-Fachreinigung weiter und sagen Ihnen bei der Abgabe, wann Sie alles wieder abholen können. So sparen Sie sich den Weg zur Reinigung.",
+      },
+      {
+        heading: "Teppichreinigung in Alfter",
+        text: "Auch Ihre Teppiche und Läufer nehmen wir zur Reinigung an. Bringen Sie den Teppich einfach während unserer Öffnungszeiten vorbei – direkt vor dem Geschäft gibt es Parkplätze, so müssen Sie ihn nicht weit tragen. Wir schauen uns den Teppich gemeinsam mit Ihnen an, geben ihn an unsere Partner-Fachreinigung weiter und sagen Ihnen, wann Sie ihn wieder abholen können.",
       },
       {
         heading: "Änderung und Reinigung aus einer Hand",
@@ -289,6 +293,11 @@ export const services: ServicePage[] = [
         question: "Reinigen Sie die Kleidung selbst?",
         answer:
           "Nein, wir sind eine Reinigungsannahme: Wir nehmen Ihre Kleidung an und geben sie an unsere Partner-Fachreinigung weiter. Abgabe und Abholung erfolgen bei uns im Geschäft in Alfter.",
+      },
+      {
+        question: "Kann ich bei Ihnen auch Teppiche reinigen lassen?",
+        answer:
+          "Ja, wir nehmen Teppiche und Läufer zur Reinigung an. Bringen Sie den Teppich einfach ohne Termin zu uns nach Alfter – Parkplätze gibt es direkt vor dem Geschäft. Was die Reinigung kostet, hängt von Größe, Material und Verschmutzung ab; das sagen wir Ihnen gern, wenn wir den Teppich gesehen haben.",
       },
       {
         question: "Wann kann ich meine Kleidung wieder abholen?",
