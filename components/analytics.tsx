@@ -23,6 +23,7 @@ function getPosition(element: Element) {
 function getEventName(href: string, url: URL) {
   if (href.startsWith("tel:")) return "Anrufen"
   if (href.startsWith("mailto:")) return "E-Mail"
+  if (url.hostname === "wa.me" || url.hostname.endsWith("whatsapp.com")) return "WhatsApp"
   if (url.hostname.includes("google.") && url.pathname.startsWith("/maps")) return "Route"
   if (/facebook|tiktok|pinterest|instagram/.test(url.hostname)) return "Social Media"
   if (url.origin !== window.location.origin) return "Externer Link"

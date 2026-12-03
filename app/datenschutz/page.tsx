@@ -115,6 +115,21 @@ export default function DatenschutzPage() {
                     Verarbeitung ein, falls gesetzliche Aufbewahrungspflichten bestehen.
                   </p>
                 </div>
+                <div>
+                  <h3 className="text-lg font-medium text-foreground mb-2">WhatsApp</h3>
+                  <p>
+                    Sie können uns auch über WhatsApp Business erreichen. Anbieter ist die WhatsApp Ireland Limited,
+                    4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irland, ein Unternehmen der Meta-Gruppe. Wenn
+                    Sie auf einen WhatsApp-Knopf auf unserer Website klicken, wird die WhatsApp-App bzw. WhatsApp Web
+                    geöffnet; erst dann werden Daten an WhatsApp übertragen. Schreiben Sie uns, verarbeiten wir Ihre
+                    Telefonnummer, Ihren Namen (sofern im Profil angegeben) sowie die Inhalte Ihrer Nachrichten und
+                    Fotos, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO bzw. lit. f DSGVO). Die Nachrichten
+                    sind Ende-zu-Ende-verschlüsselt; WhatsApp verarbeitet jedoch Metadaten, auch in den USA. Die Nutzung
+                    ist freiwillig – Sie können uns jederzeit auch per Telefon oder E-Mail erreichen. Nähere
+                    Informationen finden Sie in der Datenschutzrichtlinie von WhatsApp unter
+                    https://www.whatsapp.com/legal/privacy-policy-eea.
+                  </p>
+                </div>
               </div>
             </section>
 

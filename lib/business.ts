@@ -6,3 +6,8 @@ export const MAPS_URL =
 export const CLOSED_DAYS: Record<string, string> = {
   "2026-10-03": "Feiertag",
 }
+
+// WhatsApp Business läuft auf der Festnetznummer 02222 62779; der Text ist im Chat schon vorausgefüllt
+export const WHATSAPP_URL = `https://wa.me/49222262779?text=${encodeURIComponent(
+  "Hallo Zauberhände, ich habe eine Frage zu einer Änderung/Reparatur. Hier ein Foto:",
+)}`

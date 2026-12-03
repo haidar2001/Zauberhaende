@@ -3,7 +3,8 @@ import { ArrowRight, MapPin, Navigation, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/reveal"
 import { OpenStatus } from "@/components/open-status"
-import { MAPS_URL } from "@/lib/business"
+import { MAPS_URL, WHATSAPP_URL } from "@/lib/business"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
 
 /**
  * Abschluss jeder Seite: führt den Besucher zur Kontaktaufnahme.
@@ -11,7 +12,7 @@ import { MAPS_URL } from "@/lib/business"
  */
 export function ContactCta({
   title = "Bereit für die perfekte Passform?",
-  text = "Kommen Sie einfach ohne Termin vorbei oder rufen Sie kurz an – wir beraten Sie kostenlos und nennen Ihnen den Preis vorab.",
+  text = "Kommen Sie einfach ohne Termin vorbei, rufen Sie kurz an oder schicken Sie uns ein Foto per WhatsApp – wir beraten Sie kostenlos und nennen Ihnen den Preis vorab.",
 }: {
   title?: string
   text?: string
@@ -51,6 +52,17 @@ export function ContactCta({
             <a href="tel:+49222262779">
               <Phone className="cta-call-icon h-4 w-4" />
               02222 62779 anrufen
+            </a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="h-12 border-primary-foreground/40 bg-transparent px-8 text-base text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+          >
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp
             </a>
           </Button>
           <Button

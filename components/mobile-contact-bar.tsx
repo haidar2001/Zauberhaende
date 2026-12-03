@@ -1,5 +1,6 @@
-import { Mail, Navigation, Phone } from "lucide-react"
-import { MAPS_URL } from "@/lib/business"
+import { Navigation, Phone } from "lucide-react"
+import { MAPS_URL, WHATSAPP_URL } from "@/lib/business"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
 
 const itemClass =
   "flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 py-2 text-sm font-semibold transition-[scale,background-color] duration-100 ease-out active:scale-[0.97]"
@@ -17,20 +18,22 @@ export function MobileContactBar() {
         Anrufen
       </a>
       <a
-        href={MAPS_URL}
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={`${itemClass} active:bg-primary-foreground/10`}
       >
-        <Navigation className="h-5 w-5" />
-        Route
+        <WhatsAppIcon className="h-5 w-5" />
+        WhatsApp
       </a>
       <a
-        href="mailto:zauberhaende.alfter@gmail.com?subject=Anfrage%20%C3%BCber%20die%20Website"
+        href={MAPS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className={`${itemClass} border-l border-primary-foreground/20 active:bg-primary-foreground/10`}
       >
-        <Mail className="h-5 w-5" />
-        E-Mail
+        <Navigation className="h-5 w-5" />
+        Route
       </a>
     </nav>
   )
