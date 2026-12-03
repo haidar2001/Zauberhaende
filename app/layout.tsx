@@ -256,7 +256,7 @@ export default function RootLayout({
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <Suspense fallback={null}>{children}</Suspense>
         {/* Platz für die feste Kontaktleiste am Handy, in Footer-Farbe */}
-        <div aria-hidden="true" className="h-[calc(3.75rem+env(safe-area-inset-bottom,0px))] bg-primary md:hidden" />
+        <div aria-hidden="true" className="h-[calc(5.25rem+env(safe-area-inset-bottom,0px))] bg-primary md:hidden" />
         <MobileContactBar />
         <CookieBanner />
         <SpeedInsights />
