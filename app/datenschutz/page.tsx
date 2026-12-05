@@ -129,6 +129,16 @@ export default function DatenschutzPage() {
                     Informationen finden Sie in der Datenschutzrichtlinie von WhatsApp unter
                     https://www.whatsapp.com/legal/privacy-policy-eea.
                   </p>
+                  <p>
+                    <strong>Wofür wir Ihre Daten nutzen:</strong> Ihre Nachrichten, Fotos und Ihre Telefonnummer verwenden
+                    wir ausschließlich, um Ihre Anfrage zu beantworten und Ihren Auftrag zu bearbeiten. Wir geben sie nicht
+                    an Dritte weiter, legen damit keine Kundenkartei an und nutzen sie nicht für Werbung.
+                  </p>
+                  <p>
+                    <strong>Wie lange wir sie aufbewahren:</strong> Sobald Ihre Anfrage bzw. Ihr Auftrag abgeschlossen ist,
+                    löschen wir den Chatverlauf und die Fotos, soweit keine gesetzlichen Aufbewahrungspflichten
+                    entgegenstehen. Sie können die Löschung auch jederzeit vorher verlangen – eine kurze Nachricht genügt.
+                  </p>
                 </div>
               </div>
             </section>
@@ -180,7 +190,7 @@ export default function DatenschutzPage() {
             </section>
 
             <div className="text-sm text-muted-foreground mt-8 pt-4 border-t border-border">
-              <p>Stand: Oktober 2026</p>
+              <p>Stand: Dezember 2026</p>
             </div>
           </div>
         </div>
