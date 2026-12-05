@@ -1,6 +1,7 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ContactCta } from "@/components/contact-cta"
+import { PhotoInquiry } from "@/components/photo-inquiry"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowRight, CheckCircle, DoorOpen, MapPin } from "lucide-react"
@@ -161,6 +162,8 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             </p>
           </div>
         </section>
+
+        <PhotoInquiry />
 
         <ReviewsSection reviews={getReviews(service.slug)} />
 
