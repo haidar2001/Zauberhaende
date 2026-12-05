@@ -1,12 +1,11 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ContactCta } from "@/components/contact-cta"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Scissors, Shirt, CheckCircle, ArrowRight, Zap, Shield, Sparkles } from "lucide-react"
-import Link from "next/link"
+import { Phone } from "lucide-react"
 import type { Metadata } from "next"
-import { services } from "@/lib/services"
+import { ServiceTiles } from "@/components/service-tiles"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
+import { WHATSAPP_URL } from "@/lib/business"
 
 export const metadata: Metadata = {
   title: "Leistungen – Änderungsschneiderei Alfter",
@@ -15,48 +14,29 @@ export const metadata: Metadata = {
     "Alle Leistungen der Zauberhände Änderungsschneiderei in Alfter bei Bonn & Bornheim: Hosen kürzen, Brautkleider ändern, Reparaturen, Leder und Reinigung. Ohne Termin.",
 }
 
+const moreServices = [
+  {
+    title: "Weitere Änderungen & Reparaturen",
+    items: [
+      "Bundweite ändern",
+      "Rocklänge kürzen",
+      "Ärmel kürzen",
+      "Seitennähte enger machen",
+      "Knöpfe annähen",
+      "Futter reparieren",
+      "Anzüge ändern",
+      "Risse & Löcher reparieren",
+      "Vintage-Stücke restaurieren",
+      "Gardinen & Heimtextilien",
+    ],
+  },
+  {
+    title: "Reinigungsannahme",
+    items: ["Anzüge", "Kleider", "Hemden & Blusen", "Hosen", "Leder & Wildleder", "Brautkleider", "Pelz", "Teppiche"],
+  },
+]
+
 export default function LeistungenPage() {
-  const alterationServices = [
-    {
-      category: "Hosen & Röcke",
-      services: [
-        { name: "Hosenkürzen" },
-        { name: "Bundweite ändern" },
-        { name: "Rocklänge kürzen" },
-        { name: "Reißverschluss ersetzen" },
-      ],
-    },
-    {
-      category: "Oberteile & Jacken",
-      services: [
-        { name: "Ärmellänge kürzen" },
-        { name: "Seitennähte enger" },
-        { name: "Knöpfe annähen" },
-        { name: "Futter reparieren" },
-      ],
-    },
-    {
-      category: "Spezielle Arbeiten",
-      services: [
-        { name: "Brautkleid anpassen" },
-        { name: "Anzug komplett" },
-        { name: "Leder-Änderungen" },
-        { name: "Vintage-Restauration" },
-      ],
-    },
-  ]
-
-  const cleaningServices = [
-    {
-      category: "Standard Reinigung",
-      services: [{ name: "Anzug (2-teilig)" }, { name: "Kleid" }, { name: "Hemd/Bluse" }, { name: "Hose" }],
-    },
-    {
-      category: "Spezialreinigung",
-      services: [{ name: "Leder/Wildleder" }, { name: "Brautkleid" }, { name: "Pelz" }, { name: "Teppiche" }],
-    },
-  ]
-
   return (
     <div className="min-h-screen bg-background">
       <script
@@ -107,173 +87,81 @@ export default function LeistungenPage() {
 
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-light text-foreground mb-6 text-balance">
-              Unsere Leistungen
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 text-pretty">
-              Von präzisen Änderungen bis zur schonenden Textilpflege - bei Zauberhände in Alfter bei Bonn & Bornheim erhalten Sie alles rund um gepflegte Kleidung. Wir bieten fachgerechte Anpassungen, 
-              Lederänderungen und eine zuverlässige Reinigungsannahme mit Erfahrung und Feingefühl.
-            </p>
+      {/* Kopf: kurz, mit direktem Kontakt */}
+      <section data-track-position="Leistungen oben" className="py-10 md:py-16 bg-secondary/20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl md:text-5xl font-light text-foreground mb-4 text-balance">Unsere Leistungen</h1>
+          <p className="text-muted-foreground md:text-lg mb-6 text-pretty">
+            Änderungen, Reparaturen und Reinigungsannahme in Alfter bei Bonn &amp; Bornheim – ohne Termin, für jedes
+            Stück eine Lösung.
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:flex sm:justify-center">
+            <a
+              href="tel:+49222262779"
+              className="touch-control inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-5 font-semibold text-accent-foreground transition-[scale] duration-100 ease-out active:scale-[0.97]"
+            >
+              <Phone className="h-5 w-5" />
+              Anrufen
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="touch-control inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 font-semibold text-[#073b1d] transition-[scale,background-color] duration-100 ease-out hover:bg-[#20bd5a] active:scale-[0.97]"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              WhatsApp
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Service Features */}
-      <section className="py-12 border-b border-border overflow-x-clip">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
-                <Zap className="h-6 w-6 text-accent" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground">Express-Service</h3>
-                <p className="text-sm text-muted-foreground">Eilaufträge möglich</p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
-                <Shield className="h-6 w-6 text-accent" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground">Qualitätsgarantie</h3>
-                <p className="text-sm text-muted-foreground">100% Zufriedenheitsgarantie</p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-4">
-              <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
-                <Sparkles className="h-6 w-6 text-accent" />
-              </div>
-              <div>
-                <h3 className="font-semibold text-foreground">Kostenlose Beratung</h3>
-                <p className="text-sm text-muted-foreground">Persönliche Beratung vor Ort</p>
-              </div>
-            </div>
-          </div>
+      {/* Hauptleistungen als Kacheln */}
+      <section className="py-10 md:py-14">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6 text-center">Unsere Hauptleistungen</h2>
+          <ServiceTiles tileBg="bg-card" />
         </div>
       </section>
 
-      {/* Service Detail Links */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl md:text-3xl font-light text-foreground mb-6">Leistungen im Detail</h2>
-          <div className="flex flex-wrap justify-center gap-3">
-            {services.map((service) => (
-              <Button key={service.slug} variant="outline" asChild>
-                <Link href={`/leistungen/${service.slug}`}>{service.name}</Link>
-              </Button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Alteration Services */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Scissors className="h-8 w-8 text-accent" />
+      {/* Weitere Leistungen kompakt als Stichworte */}
+      <section className="pb-10 md:pb-14">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          {moreServices.map((group) => (
+            <div key={group.title}>
+              <h2 className="text-xl md:text-2xl font-light text-foreground mb-3">{group.title}</h2>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item} className="rounded-full border border-border bg-card px-3 py-1.5 text-sm text-foreground">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-4">
-              Änderungsschneiderei
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Professionelle Anpassungen für die perfekte Passform. Alle Arbeiten werden von erfahrenen Schneidern
-              ausgeführt.
-            </p>
-            <p className="text-sm text-muted-foreground mt-4 max-w-2xl mx-auto bg-secondary/30 p-4 rounded-lg">
-              Die Preise variieren je nach Aufwand und Komplexität der Arbeit. Genaue Kosten können wir Ihnen nach einer
-              kostenlosen Beratung mitteilen.
-            </p>
-          </div>
+          ))}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {alterationServices.map((category, index) => (
-              <Card
-                key={index}
-                className={`h-full hover:shadow-lg transition-shadow duration-300`}
-              >
-                <CardHeader>
-                  <CardTitle className="text-xl text-center">{category.category}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {category.services.map((service, serviceIndex) => (
-                    <div
-                      key={serviceIndex}
-                      className="flex justify-between items-center border-b border-border pb-3 last:border-b-0 hover:bg-secondary/10 transition-colors duration-200 rounded p-2"
-                    >
-                      <div className="flex-1">
-                        <h4 className="font-medium text-foreground flex items-center gap-2">
-                          <CheckCircle className="h-4 w-4 text-accent" />
-                          {service.name}
-                        </h4>
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            ))}
+          <p className="rounded-lg bg-secondary/30 p-4 text-sm text-muted-foreground">
+            <strong className="text-foreground">Preise:</strong> je nach Aufwand und Material. Wir schauen uns Ihr Stück an
+            und nennen Ihnen den Preis, bevor wir anfangen.
+          </p>
+
+          <div data-track-position="Leistungen Foto-Anfrage" className="rounded-xl border border-border bg-card p-5 md:p-6 flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+            <p className="flex-1 text-foreground">
+              <strong>Ihr Anliegen ist nicht dabei?</strong>{" "}
+              <span className="text-muted-foreground">Schicken Sie uns ein Foto – wir sagen Ihnen, was möglich ist.</span>
+            </p>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="touch-control inline-flex h-12 w-full md:w-auto items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 font-semibold text-[#073b1d] transition-[scale,background-color] duration-100 ease-out hover:bg-[#20bd5a] active:scale-[0.97]"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Foto per WhatsApp
+            </a>
           </div>
         </div>
       </section>
-
-      {/* Cleaning Services */}
-      <section className="py-16 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Shirt className="h-8 w-8 text-accent" />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-4">
-              Reinigungsannahme
-            </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Schonende und umweltfreundliche Reinigung für alle Textilien. Wir arbeiten mit modernsten Verfahren und
-              umweltschonenden Mitteln.
-            </p>
-            <p className="text-sm text-muted-foreground mt-4 max-w-2xl mx-auto bg-background/50 p-4 rounded-lg">
-              Die Preise variieren je nach Aufwand und Komplexität der Arbeit. Genaue Kosten können wir Ihnen nach einer
-              kostenlosen Beratung mitteilen.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {cleaningServices.map((category, index) => (
-              <Card
-                key={index}
-                className={`h-full hover:shadow-lg transition-shadow duration-300`}
-              >
-                <CardHeader>
-                  <CardTitle className="text-xl text-center">{category.category}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {category.services.map((service, serviceIndex) => (
-                    <div
-                      key={serviceIndex}
-                      className="flex justify-between items-center border-b border-border pb-3 last:border-b-0 hover:bg-secondary/10 transition-colors duration-200 rounded p-2"
-                    >
-                      <div className="flex-1">
-                        <h4 className="font-medium text-foreground flex items-center gap-2">
-                          <CheckCircle className="h-4 w-4 text-accent" />
-                          {service.name}
-                        </h4>
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Additional Services */}
 
       {/* CTA Section */}
       <ContactCta title="Haben Sie Fragen zu unseren Leistungen?" />
