@@ -92,6 +92,13 @@ const reasons = [
   { title: "Nachhaltig reparieren", text: "Lieblingsstücke länger tragen statt neu kaufen.", Icon: Leaf },
 ]
 
+const homeLocations = [
+  { href: "/aenderungsschneiderei-alfter", name: "Alfter", text: "Unser Geschäft – mitten im Ort", Icon: MapPin },
+  { href: "/aenderungsschneiderei-bonn", name: "Bonn", text: "Duisdorf & Hardtberg direkt nebenan", Icon: Train },
+  { href: "/aenderungsschneiderei-bornheim", name: "Bornheim", text: "Etwa 10 Minuten entfernt", Icon: Car },
+  { href: "/aenderungsschneiderei-wesseling", name: "Wesseling", text: "Etwa 20 Minuten mit dem Auto", Icon: Car },
+]
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
@@ -261,12 +268,12 @@ export default function HomePage() {
               </article>
             ))}
           </Reveal>
-          <p className="mt-6 text-center">
-            <RouteLink className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
-              <NavigationIcon className="h-4 w-4" />
+          <div className="mt-8 text-center">
+            <RouteLink className="touch-control inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-primary/90 active:scale-[0.97] sm:w-auto">
+              <NavigationIcon className="h-5 w-5" />
               Jetzt vorbeikommen – Route planen
             </RouteLink>
-          </p>
+          </div>
         </div>
       </section>
 
@@ -319,106 +326,41 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="py-16 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-4">
-              Ihre Schneiderei in Alfter - Gut erreichbar aus Bonn & Bornheim
+      <section data-track-position="Standort Startseite" className="py-14 md:py-16 bg-background">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-3 text-balance">
+              Ihre Schneiderei in <span className="text-accent font-semibold">Alfter</span> – gut erreichbar aus Bonn &amp; Bornheim
             </h2>
-            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              Unsere Änderungsschneiderei in <strong className="text-accent">Alfter</strong> ist zentral gelegen und
-              damit der ideale Anlaufpunkt für Kund*innen aus <strong className="text-accent">Bonn</strong>,{" "}
-              <strong className="text-accent">Bornheim</strong> und der gesamten Region – besonders schnell aus{" "}
-              <Link href="/aenderungsschneiderei-bonn" className="text-accent font-semibold hover:underline">
+            <p className="text-muted-foreground md:text-lg">
+              Holzgasse 13a, Parkplätze direkt vor der Tür – besonders schnell aus{" "}
+              <Link href="/aenderungsschneiderei-bonn" className="font-semibold text-accent hover:underline">
                 Bonn-Duisdorf und Hardtberg
               </Link>
               .
             </p>
-            <p className="text-muted-foreground text-lg mt-4">
-              Ob mit <strong className="text-accent">Bus, Bahn oder Auto</strong> – von Bonn aus erreichen Sie uns in
-              nur 14 Minuten, von Bornheim in etwa 10 Minuten. Perfekt für alle, die eine professionelle Schneiderei in
-              Bonn- und Bornheim-Nähe suchen.
-            </p>
-          </div>
+          </header>
 
-          <Reveal className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
-            <Card data-reveal-item className="group hover:shadow-lg transition-shadow duration-300 bg-background border-border">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 transition-colors">
-                  <MapPin className="h-6 w-6 text-accent" />
-                </div>
-                <p className="text-lg font-semibold text-accent mb-2">
-                  <Link href="/aenderungsschneiderei-alfter" className="hover:underline">
-                    Alfter
-                  </Link>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Unser Hauptstandort - mitten im
-                  <br />
-                  Zentrum
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card data-reveal-item className="group hover:shadow-lg transition-shadow duration-300 bg-accent/5 border-accent/20">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/30 transition-colors">
-                  <Train className="h-6 w-6 text-accent" />
-                </div>
-                <p className="text-lg font-semibold text-accent mb-2">
-                  <Link href="/aenderungsschneiderei-bonn" className="hover:underline">
-                    Bonn
-                  </Link>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Duisdorf &amp; Hardtberg direkt nebenan,
-                  <br />
-                  Innenstadt ca. 14 Min. mit Bus &amp; Bahn
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card data-reveal-item className="group hover:shadow-lg transition-shadow duration-300 bg-accent/5 border-accent/20">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/30 transition-colors">
-                  <Car className="h-6 w-6 text-accent" />
-                </div>
-                <p className="text-lg font-semibold text-accent mb-2">
-                  <Link href="/aenderungsschneiderei-bornheim" className="hover:underline">
-                    Bornheim
-                  </Link>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Etwa 10 Minuten Fahrtzeit - gute
-                  <br />
-                  Busverbindung
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card data-reveal-item className="group hover:shadow-lg transition-shadow duration-300 bg-background border-border">
-              <CardContent className="p-6 text-center">
-                <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 transition-colors">
-                  <Car className="h-6 w-6 text-accent" />
-                </div>
-                <p className="text-lg font-semibold text-accent mb-2">
-                  <Link href="/aenderungsschneiderei-wesseling" className="hover:underline">
-                    Wesseling
-                  </Link>
-                </p>
-                <p className="text-sm text-muted-foreground">Nur 20 Minuten mit dem Auto</p>
-              </CardContent>
-            </Card>
+          <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5" stagger={60}>
+            {homeLocations.map(({ href, name, text, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                data-reveal-item
+                className="group flex flex-col rounded-xl border border-border bg-card p-4 shadow-sm transition-[box-shadow,scale] duration-150 ease-out hover:shadow-md active:scale-[0.98]"
+              >
+                <span className="mb-2 flex items-center gap-2 font-semibold text-accent">
+                  <Icon className="h-5 w-5" />
+                  {name}
+                </span>
+                <span className="text-sm leading-snug text-muted-foreground">{text}</span>
+              </Link>
+            ))}
           </Reveal>
 
-          <div className="text-center">
-            <RouteLink
-              className={buttonVariants({
-                size: "lg",
-                className: "text-base px-8 bg-primary hover:bg-primary/90 text-primary-foreground",
-              })}
-            >
-              <NavigationIcon className="h-4 w-4" />
+          <div className="mt-8 text-center">
+            <RouteLink className="touch-control inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-primary/90 active:scale-[0.97] sm:w-auto">
+              <NavigationIcon className="h-5 w-5" />
               Route planen
             </RouteLink>
           </div>
