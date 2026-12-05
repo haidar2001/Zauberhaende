@@ -36,18 +36,21 @@ export function FaqSection({
           ))}
         </Reveal>
 
-        <p data-track-position="FAQ" className="mt-8 text-center text-muted-foreground">
-          Ihre Frage ist nicht dabei?{" "}
+        <div data-track-position="FAQ" className="mt-10 flex flex-col items-center gap-4 text-center">
+          <p className="text-lg text-foreground">
+            <strong>Ihre Frage ist nicht dabei?</strong>{" "}
+            <span className="text-muted-foreground">Schreiben Sie uns einfach.</span>
+          </p>
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
+            className="touch-control inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-6 font-semibold text-[#073b1d] transition-[scale,background-color] duration-100 ease-out hover:bg-[#20bd5a] active:scale-[0.97] sm:w-auto"
           >
-            <WhatsAppIcon className="h-4 w-4" />
-            Fragen Sie uns per WhatsApp
+            <WhatsAppIcon className="h-5 w-5" />
+            Per WhatsApp fragen
           </a>
-        </p>
+        </div>
       </div>
     </section>
   )

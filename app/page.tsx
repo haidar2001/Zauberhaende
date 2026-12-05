@@ -261,12 +261,12 @@ export default function HomePage() {
               </article>
             ))}
           </Reveal>
-          <p className="mt-6 text-center">
-            <RouteLink className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
-              <NavigationIcon className="h-4 w-4" />
+          <div className="mt-8 text-center">
+            <RouteLink className="touch-control inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-primary/90 active:scale-[0.97] sm:w-auto">
+              <NavigationIcon className="h-5 w-5" />
               Jetzt vorbeikommen – Route planen
             </RouteLink>
-          </p>
+          </div>
         </div>
       </section>
 

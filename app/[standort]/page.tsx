@@ -92,7 +92,7 @@ export default function LocationPage({ params }: { params: { standort: string } 
                   </span>
                 </p>
                 <p className="text-muted-foreground">{location.arrival}</p>
-                <RouteLink className="inline-block text-left text-accent font-medium hover:underline">
+                <RouteLink className="touch-control inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-primary/90 active:scale-[0.97]">
                   Route planen
                 </RouteLink>
                 <p className="flex items-start gap-2 text-muted-foreground">
