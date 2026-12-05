@@ -3,7 +3,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Clock, ArrowRight, CheckCircle, MapPin, Car, Train, Scissors, Shirt, Leaf } from "lucide-react"
+import { Clock, ArrowRight, CheckCircle, MapPin, Car, Train, Scissors, Shirt, Leaf, Ruler, Gem, Sparkles, Drama } from "lucide-react"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ProgressiveHeroMedia } from "@/components/progressive-hero-media"
@@ -60,6 +60,30 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: `${title} | Zauberhände`, description, images: ["/og-image.jpg"] },
 }
+
+const homeServices = [
+  { href: "/leistungen/hosen-kuerzen", title: "Hosen kürzen", text: "Jede Länge nach Ihrem Wunsch", Icon: Ruler },
+  { href: "/leistungen/reissverschluss-ersetzen", title: "Reißverschluss ersetzen", text: "Jacken, Hosen & Kleider", Icon: Shirt },
+  { href: "/leistungen/leder-aenderungen", title: "Leder & Wildleder", text: "Reparieren & ändern", Icon: Scissors },
+  { href: "/leistungen/brautkleid-aendern", title: "Brautkleid ändern", text: "Perfekt für Ihren großen Tag", Icon: Gem },
+  { href: "/leistungen/textilreinigung", title: "Textil- & Teppichreinigung", text: "Einfach bei uns abgeben", Icon: Sparkles },
+  { href: "/leistungen/karnevalskostueme", title: "Karnevalskostüme", text: "Ändern, reparieren & reinigen", Icon: Drama },
+]
+
+const steps = [
+  {
+    title: "Vorbeikommen",
+    text: "Ohne Termin in unser Geschäft in Alfter. Wir beraten Sie, stecken direkt ab und nennen den Preis vorab.",
+  },
+  {
+    title: "Wir ändern & reparieren",
+    text: "Sorgfältig und präzise in unserer Werkstatt – auf Wunsch auch als Express.",
+  },
+  {
+    title: "Abholen",
+    text: "Zum vereinbarten Termin bei uns im Geschäft – Express oft schon am selben Tag.",
+  },
+]
 
 export default function HomePage() {
   return (
@@ -136,86 +160,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-16 bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <header className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-4">
-              Unsere Hauptleistungen in Alfter, Bonn & Bornheim
+      <section data-track-position="Leistungen Startseite" className="py-14 md:py-16 bg-card">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="text-center mb-8 md:mb-10">
+            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-3">
+              Unsere Leistungen in <span className="text-accent font-semibold">Alfter</span>
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Von präzisen Änderungen bis zur schonenden Textilreinigung  in unserer Änderungsschneiderei in Alfter bei 
-              Bonn & Bornheim kümmern wir uns mit höchster Sorgfalt um Ihre Kleidung.
+            <p className="text-muted-foreground md:text-lg">
+              Für Kunden aus Alfter, Bonn &amp; Bornheim – ohne Termin, für jedes Stück eine Lösung.
             </p>
           </header>
 
-          <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12" stagger={100}>
-            <Card data-reveal-item className="group hover:shadow-lg transition-shadow duration-300 bg-background border-border">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/20 transition-colors">
-                  <Scissors className="h-8 w-8 text-accent" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-4 text-center">Änderungsschneiderei</h3>
-                <p className="text-muted-foreground text-center mb-6">
-                  Von Hosenkürzungen bis zu Lederänderungen - unsere Änderungsschneiderei sorgt für exakte Passform, hochwertige Verarbeitung und langanhaltenden Tragekomfort.
-                </p>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
-                    <Link href="/leistungen/hosen-kuerzen" className="text-muted-foreground hover:text-accent hover:underline">
-                      Hosenkürzen & Säumen
-                    </Link>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
-                    <span className="text-muted-foreground">Ärmel- & Rocklängen</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
-                    <span className="text-muted-foreground">Taillen- & Bundweite</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card data-reveal-item className="group hover:shadow-lg transition-shadow duration-300 bg-background border-border">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/20 transition-colors">
-                  <Shirt className="h-8 w-8 text-accent" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-4 text-center">Reinigungsannahme</h3>
-                <p className="text-muted-foreground text-center mb-6">
-                 Wir übernehmen die Annahme und Weitergabe Ihrer Textil- und Lederreinigung. Alle Stücke werden sorgfältig behandelt, 
-                 an unsere Fachreinigung übermittelt und termingerecht zur Abholung bereitgestellt.
-                </p>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
-                    <Link href="/leistungen/textilreinigung" className="text-muted-foreground hover:text-accent hover:underline">
-                      Textilreinigung
-                    </Link>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <CheckCircle className="h-5 w-5 text-accent flex-shrink-0" />
-                    <Link href="/leistungen/leder-aenderungen" className="text-muted-foreground hover:text-accent hover:underline">
-                      Lederreinigung
-                    </Link>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          <Reveal className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5" stagger={60}>
+            {homeServices.map(({ href, title, text, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                data-reveal-item
+                className="group flex flex-col rounded-xl border border-border bg-background p-4 md:p-6 shadow-sm transition-[box-shadow,scale] duration-150 ease-out hover:shadow-md active:scale-[0.98]"
+              >
+                <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-accent/10 text-accent md:h-12 md:w-12">
+                  <Icon className="h-5 w-5 md:h-6 md:w-6" />
+                </span>
+                <h3 className="font-semibold leading-snug text-foreground md:text-lg">{title}</h3>
+                <p className="mt-1 text-sm leading-snug text-muted-foreground">{text}</p>
+                <span className="mt-auto pt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                  Mehr
+                  <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
           </Reveal>
 
-          <div className="text-center mt-4">
-            <Button
-              size="lg"
-              className="text-base px-8 bg-primary hover:bg-primary/90 text-primary-foreground"
-              asChild
-            >
-              <Link href="/leistungen">
-                Alle Leistungen ansehen
-                <ArrowRight className="ml-2 h-4 w-4" />
+          <div className="mt-8 rounded-xl bg-background border border-border p-5 md:p-6 flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+            <p className="flex-1 text-foreground">
+              <strong>Ihr Anliegen ist nicht dabei?</strong>{" "}
+              <span className="text-muted-foreground">Schicken Sie uns ein Foto – wir sagen Ihnen, was möglich ist.</span>
+            </p>
+            <div className="flex w-full md:w-auto flex-col sm:flex-row gap-3">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="touch-control inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 font-semibold text-[#073b1d] transition-[scale,background-color] duration-100 ease-out hover:bg-[#20bd5a] active:scale-[0.97]"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Foto per WhatsApp
+              </a>
+              <Link
+                href="/leistungen"
+                className="inline-flex h-12 items-center justify-center gap-1 rounded-md border border-border px-5 font-medium text-foreground hover:bg-muted"
+              >
+                Alle Leistungen
+                <ArrowRight className="h-4 w-4" />
               </Link>
-            </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -224,94 +223,36 @@ export default function HomePage() {
 
       <PhotoInquiry />
 
-      <section className="py-20 bg-accent/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <header className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-4">
-              So einfach geht's bei <span className="text-accent font-semibold">Zauberhände</span>
+      <section data-track-position="So einfach geht's" className="py-14 md:py-20 bg-accent/5">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="text-center mb-8 md:mb-12">
+            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-3">
+              So einfach geht&apos;s bei <span className="text-accent font-semibold">Zauberhände</span>
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              In nur drei Schritten zu perfekt sitzender Kleidung und sauberen Textilien
-            </p>
+            <p className="text-muted-foreground md:text-lg">In drei Schritten zur passenden Kleidung – ganz ohne Termin.</p>
           </header>
 
-          <Reveal className="steps-reveal grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12" stagger={180}>
-            <article data-reveal-item className="relative">
-              <div className="bg-background rounded-lg p-8 shadow-sm hover:shadow-md transition-shadow">
-                <div className="step-number w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">1</span>
-                </div>
-                <p className="text-xl font-semibold text-foreground mb-4 text-center">Beratung & Annahme</p>
-                <p className="text-muted-foreground text-center leading-relaxed">
-                  Kommen Sie ohne Termin in unser Geschäft in Alfter. Wir beraten Sie kostenlos, stecken bei Bedarf
-                  direkt ab und nennen Ihnen den Preis vorab.
-                </p>
-              </div>
-              <div aria-hidden="true" className="step-arrow hidden md:block absolute top-1/2 -right-4 z-10">
-                <ArrowRight className="h-8 w-8 text-accent" />
-              </div>
-            </article>
-
-            <article data-reveal-item className="relative">
-              <div className="bg-background rounded-lg p-8 shadow-sm hover:shadow-md transition-shadow">
-                <div className="step-number w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">2</span>
-                </div>
-                <p className="text-xl font-semibold text-foreground mb-4 text-center">Professionelle Bearbeitung</p>
-                <p className="text-muted-foreground text-center leading-relaxed">
-                  Unsere erfahrenen Schneider*innen kümmern sich mit höchster Sorgfalt um Ihre Textilien. Schnell,
-                  präzise und mit Qualitätsgarantie.
-                </p>
-              </div>
-              <div aria-hidden="true" className="step-arrow hidden md:block absolute top-1/2 -right-4 z-10">
-                <ArrowRight className="h-8 w-8 text-accent" />
-              </div>
-            </article>
-
-            <article data-reveal-item>
-              <div className="bg-background rounded-lg p-8 shadow-sm hover:shadow-md transition-shadow">
-                <div className="step-number w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">3</span>
-                </div>
-                <p className="text-xl font-semibold text-foreground mb-4 text-center">Abholung & Freude</p>
-                <p className="text-muted-foreground text-center leading-relaxed">
-                  Holen Sie Ihre perfekt angepassten oder gereinigten Textilien bei uns im Geschäft ab – zum
-                  vereinbarten Termin, bei Express-Aufträgen oft schon am selben Tag.
-                </p>
-              </div>
-            </article>
-          </Reveal>
-
-          <Reveal>
-          <div data-reveal-item className="bg-background border border-accent/20 rounded-lg p-8 max-w-3xl mx-auto text-center">
-            <h3 className="text-xl font-semibold text-foreground mb-4">
-              Kostenlose Beratung für Ihre Änderungswünsche
-            </h3>
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              Sie sind unsicher, welche Änderungen möglich sind? Besuchen Sie uns in unserer Schneiderei in Alfter für
-              eine kostenlose Beratung. Wir nehmen uns Zeit für Sie!
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="text-base px-8 bg-primary hover:bg-primary/90 text-primary-foreground"
-                asChild
+          <Reveal className="steps-reveal grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-8" stagger={140}>
+            {steps.map((step, i) => (
+              <article
+                key={step.title}
+                data-reveal-item
+                className="relative flex items-start gap-4 rounded-xl bg-background p-4 shadow-sm md:flex-col md:items-center md:p-8 md:text-center"
               >
-                <a href="tel:+49222262779" className="flex items-center justify-center">
-                  <Clock className="mr-2 h-4 w-4" />
-                  Jetzt anrufen: 02222 62779
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="text-base px-8 border-accent text-accent hover:bg-accent hover:text-white bg-transparent"
-                asChild
-              >
-                <Link href="/kontakt">Kontakt aufnehmen</Link>
-              </Button>
-            </div>
-          </div>
+                <span className="step-number flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-bold text-white md:h-16 md:w-16 md:text-3xl">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-foreground md:mb-2 md:text-xl">{step.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground md:text-base">{step.text}</p>
+                </div>
+                {i < steps.length - 1 && (
+                  <div aria-hidden="true" className="step-arrow hidden md:block absolute top-1/2 -right-6 z-10">
+                    <ArrowRight className="h-8 w-8 text-accent" />
+                  </div>
+                )}
+              </article>
+            ))}
           </Reveal>
         </div>
       </section>
