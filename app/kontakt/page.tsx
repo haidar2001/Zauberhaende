@@ -3,7 +3,8 @@ import { Footer } from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { MapPin, Phone, Mail, Clock } from "lucide-react"
 import type { Metadata } from "next"
-import { MAPS_URL } from "@/lib/business"
+import { MAPS_URL, WHATSAPP_URL } from "@/lib/business"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import Link from "next/link"
 
 const title = "Kontakt & Öffnungszeiten – Schneiderei Alfter bei Bonn"
@@ -162,7 +163,12 @@ export default function KontaktPage() {
                       zauberhaende.alfter@gmail.com
                     </a>
                   </div>
-                 
+                  <div className="flex items-center justify-center space-x-2">
+                    <WhatsAppIcon className="h-4 w-4" />
+                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                      WhatsApp (Foto schicken)
+                    </a>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -266,7 +272,7 @@ export default function KontaktPage() {
 
                 <div className="mt-8 text-center">
                   <p className="text-muted-foreground mb-4">
-                    <strong>Kontaktieren Sie uns am besten telefonisch oder per E-Mail:</strong>
+                    <strong>Kontaktieren Sie uns am besten telefonisch, per WhatsApp oder per E-Mail:</strong>
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <a
@@ -275,6 +281,15 @@ export default function KontaktPage() {
                     >
                       <Phone className="h-4 w-4 mr-2" />
                       02222 62779
+                    </a>
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center px-6 py-3 bg-[#25D366] text-[#073b1d] font-semibold rounded-lg hover:bg-[#20bd5a] transition-colors duration-200"
+                    >
+                      <WhatsAppIcon className="h-4 w-4 mr-2" />
+                      WhatsApp
                     </a>
                     <a
                       href="mailto:zauberhaende.alfter@gmail.com"

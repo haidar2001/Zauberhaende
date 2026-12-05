@@ -14,6 +14,9 @@ import { getReviews } from "@/lib/reviews"
 import { Reveal } from "@/components/reveal"
 import { OpenStatus } from "@/components/open-status"
 import { ContactCta } from "@/components/contact-cta"
+import { PhotoInquiry } from "@/components/photo-inquiry"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
+import { WHATSAPP_URL } from "@/lib/business"
 import { appointmentFaq, expressFaq, priceFaq } from "@/lib/services"
 
 const title = "Änderungsschneiderei in Alfter bei Bonn & Bornheim"
@@ -96,6 +99,14 @@ export default function HomePage() {
                   <br />
                   Änderungsschneiderei in Alfter bei Bonn & Bornheim
                 </h1>
+                <ul style={{ "--hero-delay": "150ms" } as React.CSSProperties} className="hero-in flex flex-wrap gap-x-5 gap-y-2 text-white/90 text-sm sm:text-base">
+                  {["Ohne Termin", "Parkplätze vor der Tür", "Für jedes Stück eine Lösung"].map((item) => (
+                    <li key={item} className="flex items-center gap-1.5">
+                      <CheckCircle className="h-4 w-4 text-[#c89b3c]" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </header>
               <div style={{ "--hero-delay": "220ms" } as React.CSSProperties} className="hero-in flex flex-col sm:flex-row gap-4 mt-8">
                 {/* Am Handy übernimmt die feste Kontaktleiste das Anrufen */}
@@ -103,6 +114,12 @@ export default function HomePage() {
                   <a href="tel:+49222262779" className="items-center">
                     Jetzt anrufen
                     <ArrowRight className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild size="lg" className="text-base px-8 bg-[#25D366] hover:bg-[#20bd5a] text-[#073b1d] font-semibold">
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="items-center">
+                    <WhatsAppIcon className="mr-1 h-5 w-5" />
+                    Foto per WhatsApp senden
                   </a>
                 </Button>
                 <Button
@@ -204,6 +221,8 @@ export default function HomePage() {
       </section>
 
       <BeforeAfterMarquee />
+
+      <PhotoInquiry />
 
       <section className="py-20 bg-accent/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
