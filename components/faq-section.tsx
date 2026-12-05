@@ -1,6 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Reveal } from "@/components/reveal"
 import type { ServiceFaq } from "@/lib/services"
+import { WHATSAPP_URL } from "@/lib/business"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
 
 export function FaqSection({
   faqs,
@@ -33,6 +35,19 @@ export function FaqSection({
             </Card>
           ))}
         </Reveal>
+
+        <p data-track-position="FAQ" className="mt-8 text-center text-muted-foreground">
+          Ihre Frage ist nicht dabei?{" "}
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Fragen Sie uns per WhatsApp
+          </a>
+        </p>
       </div>
     </section>
   )

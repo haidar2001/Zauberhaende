@@ -24,6 +24,7 @@ function getEventName(href: string, url: URL) {
   if (href.startsWith("tel:")) return "Anrufen"
   if (href.startsWith("mailto:")) return "E-Mail"
   if (url.hostname === "wa.me" || url.hostname.endsWith("whatsapp.com")) return "WhatsApp"
+  if (href.startsWith("geo:") || url.hostname === "maps.apple.com" || url.hostname.endsWith("waze.com")) return "Route"
   if (url.hostname.includes("google.") && url.pathname.startsWith("/maps")) return "Route"
   if (/facebook|tiktok|pinterest|instagram/.test(url.hostname)) return "Social Media"
   if (url.origin !== window.location.origin) return "Externer Link"
@@ -45,7 +46,7 @@ export function Analytics() {
         position: getPosition(link),
         text: ((link.textContent ?? "").trim() || link.getAttribute("aria-label") || "").replace(/\s+/g, " ").slice(0, 60),
         ziel:
-          href.startsWith("tel:") || href.startsWith("mailto:")
+          href.startsWith("tel:") || href.startsWith("mailto:") || href.startsWith("geo:")
             ? href.split("?")[0]
             : url.origin === window.location.origin
               ? url.pathname

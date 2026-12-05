@@ -9,3 +9,11 @@ export const CLOSED_DAYS: Record<string, string> = {
 
 // WhatsApp Business (Festnetznummer 02222 62779); der Kurzlink öffnet den Chat mit der in der App hinterlegten Nachricht
 export const WHATSAPP_URL = "https://wa.me/message/Y35C45HH3IBZI1"
+
+// Routen-Ziele: Apple-Geräte öffnen Apple Karten, alle anderen Google Maps (siehe components/route-link.tsx)
+const ADDRESS = "Holzgasse 13a, 53347 Alfter"
+export const ROUTE_LINKS = {
+  google: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Zauberhände Änderungsschneiderei, ${ADDRESS}`)}`,
+  apple: `https://maps.apple.com/?daddr=${encodeURIComponent(ADDRESS)}&q=${encodeURIComponent("Zauberhände")}`,
+  address: ADDRESS,
+}
