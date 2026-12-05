@@ -1,9 +1,10 @@
 import type React from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Clock, ArrowRight, CheckCircle, MapPin, Car, Train, Scissors, Shirt, Leaf, Ruler, Gem, Sparkles, Drama } from "lucide-react"
+import { Clock, ArrowRight, CheckCircle, MapPin, Car, Train, Scissors, Shirt, Leaf, Ruler, Gem, Sparkles, Drama, Navigation as NavigationIcon, Phone } from "lucide-react"
+import { RouteLink } from "@/components/route-link"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ProgressiveHeroMedia } from "@/components/progressive-hero-media"
@@ -83,6 +84,12 @@ const steps = [
     title: "Abholen",
     text: "Zum vereinbarten Termin bei uns im Geschäft – Express oft schon am selben Tag.",
   },
+]
+
+const reasons = [
+  { title: "Für jedes Stück eine Lösung", text: "Von der Hose bis zur Lederjacke – wir finden einen Weg.", Icon: Scissors },
+  { title: "Schnell & zuverlässig", text: "Kurze Wartezeiten, Express für eilige Aufträge.", Icon: Clock },
+  { title: "Nachhaltig reparieren", text: "Lieblingsstücke länger tragen statt neu kaufen.", Icon: Leaf },
 ]
 
 export default function HomePage() {
@@ -254,54 +261,63 @@ export default function HomePage() {
               </article>
             ))}
           </Reveal>
+          <p className="mt-6 text-center">
+            <RouteLink className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
+              <NavigationIcon className="h-4 w-4" />
+              Jetzt vorbeikommen – Route planen
+            </RouteLink>
+          </p>
         </div>
       </section>
 
-      <section className="py-16 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-light text-foreground mb-4">
-              Warum <span className="text-accent font-semibold">Zauberhände</span>?
-            </h2>
-          </div>
-
-          <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-8" stagger={100}>
-            <article data-reveal-item className="text-center">
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Leaf className="h-8 w-8 text-accent" />
-              </div>
-              <p className="text-xl font-semibold text-foreground mb-4">Nachhaltige Textilreparatur</p>
-              <p className="text-muted-foreground">
-                Wir verlängern die Lebensdauer Ihrer Kleidung durch fachgerechte Änderungen und Reparaturen -
-                ressourcenschonend und umweltfreundlich.
-              </p>
-            </article>
-
-            <article data-reveal-item className="text-center">
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Clock className="h-8 w-8 text-accent" />
-              </div>
-              <p className="text-xl font-semibold text-foreground mb-4">Schneller Service</p>
-              <p className="text-muted-foreground">
-                Kurze Bearbeitungszeiten ohne Kompromisse bei der Qualität. Express-Service für eilige Aufträge
-                verfügbar.
-              </p>
-            </article>
-
-            <article data-reveal-item className="text-center">
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle className="h-8 w-8 text-accent" />
-              </div>
-              <p className="text-xl font-semibold text-foreground mb-4">Qualitätsgarantie</p>
-              <p className="text-muted-foreground">
-                Höchste Qualitätsstandards und persönliche Beratung für optimale Ergebnisse bei jedem Auftrag.
-              </p>
-            </article>
+      <section className="py-14 md:py-16 bg-background">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-light text-foreground mb-8 text-center">
+            Warum <span className="text-accent font-semibold">Zauberhände</span>?
+          </h2>
+          <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6" stagger={80}>
+            {reasons.map(({ title, text, Icon }) => (
+              <article key={title} data-reveal-item className="flex items-start gap-4 rounded-xl border border-border bg-card p-4 md:p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-semibold text-foreground">{title}</h3>
+                  <p className="text-sm text-muted-foreground">{text}</p>
+                </div>
+              </article>
+            ))}
           </Reveal>
         </div>
       </section>
 
       <ReviewsSection reviews={getReviews()} tone="card" />
+
+      <div data-track-position="Nach Bewertungen" className="bg-card pb-14 -mt-4 px-4">
+        <div className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+          <p className="text-lg text-foreground">
+            <strong>Überzeugt?</strong> Rufen Sie an oder schicken Sie uns ein Foto.
+          </p>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <a
+              href="tel:+49222262779"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-6 font-semibold text-accent-foreground transition-[scale] duration-100 ease-out active:scale-[0.97]"
+            >
+              <Phone className="h-5 w-5" />
+              02222 62779
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#25D366] px-6 font-semibold text-[#073b1d] transition-[scale,background-color] duration-100 ease-out hover:bg-[#20bd5a] active:scale-[0.97]"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              Foto per WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
 
       <section className="py-16 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -396,16 +412,15 @@ export default function HomePage() {
           </Reveal>
 
           <div className="text-center">
-            <Button
-              size="lg"
-              className="text-base px-8 bg-primary hover:bg-primary/90 text-primary-foreground"
-              asChild
+            <RouteLink
+              className={buttonVariants({
+                size: "lg",
+                className: "text-base px-8 bg-primary hover:bg-primary/90 text-primary-foreground",
+              })}
             >
-              <Link href="/kontakt">
-                Kontakt aufnehmen
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
+              <NavigationIcon className="h-4 w-4" />
+              Route planen
+            </RouteLink>
           </div>
         </div>
       </section>

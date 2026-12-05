@@ -3,7 +3,8 @@ import { Footer } from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { MapPin, Phone, Mail, Clock } from "lucide-react"
 import type { Metadata } from "next"
-import { MAPS_URL, WHATSAPP_URL } from "@/lib/business"
+import { WHATSAPP_URL } from "@/lib/business"
+import { RouteLink } from "@/components/route-link"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import Link from "next/link"
 
@@ -131,14 +132,9 @@ export default function KontaktPage() {
                     <br />
                     Parkplätze vor dem Geschäft
                   </p>
-                  <a
-                    href={MAPS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block mt-4 text-accent font-medium hover:underline"
-                  >
-                    Route in Google Maps planen
-                  </a>
+                  <RouteLink className="inline-block mt-4 text-accent font-medium hover:underline">
+                    Route planen
+                  </RouteLink>
                 </div>
               </CardContent>
             </Card>
@@ -223,16 +219,8 @@ export default function KontaktPage() {
                   </p>
                   <p className="text-muted-foreground">
                     Mit dem Auto parken Sie direkt vor dem Geschäft – ohne Parkplatzsuche in der Bonner Innenstadt. Ihre
-                    Route planen Sie am einfachsten über{" "}
-                    <a
-                      href={MAPS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent font-medium hover:underline"
-                    >
-                      Google Maps
-                    </a>
-                    .
+                    Route planen Sie am einfachsten{" "}
+                    <RouteLink className="text-accent font-medium hover:underline">mit Ihrer Karten-App</RouteLink>.
                   </p>
                 </div>
 

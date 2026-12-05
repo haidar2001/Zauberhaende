@@ -1,5 +1,6 @@
 import { Navigation, Phone } from "lucide-react"
-import { MAPS_URL, WHATSAPP_URL } from "@/lib/business"
+import { WHATSAPP_URL } from "@/lib/business"
+import { RouteLink } from "@/components/route-link"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 
 const buttonClass =
@@ -30,15 +31,10 @@ export function MobileContactBar() {
           <WhatsAppIcon className="h-5 w-5" />
           WhatsApp
         </a>
-        <a
-          href={MAPS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${buttonClass} w-12 shrink-0 bg-primary-foreground/10 text-primary-foreground`}
-        >
+        <RouteLink className={`${buttonClass} w-12 shrink-0 bg-primary-foreground/10 text-primary-foreground`}>
           <Navigation className="h-5 w-5" />
           <span className="sr-only">Route</span>
-        </a>
+        </RouteLink>
       </div>
     </nav>
   )

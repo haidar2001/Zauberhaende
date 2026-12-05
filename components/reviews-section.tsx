@@ -63,7 +63,7 @@ export function ReviewsSection({
       </div>
 
       <div className="text-center mt-8 px-4">
-        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:underline">
+        <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" data-umami-event="Bewertungen ansehen" className="text-accent font-medium hover:underline">
           Alle Bewertungen auf Google ansehen
         </a>
       </div>
