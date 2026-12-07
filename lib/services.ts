@@ -25,7 +25,16 @@ export interface ServicePage {
   sections: ServiceSection[]
   faqs: ServiceFaq[]
   images?: ServiceImage[]
+  /** Ablauf „So gehen wir vor“; ohne Angabe wird der allgemeine Ablauf gezeigt */
+  steps?: ServiceSection[]
 }
+
+export const defaultSteps: ServiceSection[] = [
+  { heading: "Vorbeikommen", text: "Ohne Termin in unser Geschäft in Alfter – oder vorab ein Foto per WhatsApp schicken." },
+  { heading: "Beraten & Preis", text: "Wir schauen uns Ihr Stück an, besprechen alles mit Ihnen und nennen den Preis vorab." },
+  { heading: "Wir erledigen es", text: "Sorgfältig in unserer Werkstatt – auf Wunsch auch als Express." },
+  { heading: "Abholen", text: "Zum vereinbarten Termin bei uns im Geschäft." },
+]
 
 export const priceFaq: ServiceFaq = {
   question: "Was kostet das?",
@@ -48,6 +57,12 @@ export const expressFaq: ServiceFaq = {
 export const services: ServicePage[] = [
   {
     slug: "hosen-kuerzen",
+    steps: [
+      { heading: "Vorbeikommen", text: "Ohne Termin – bringen Sie am besten die Schuhe mit, die Sie zur Hose tragen." },
+      { heading: "Abstecken", text: "Wir stecken die Länge direkt an Ihnen ab und nennen Ihnen den Preis vorab." },
+      { heading: "Kürzen", text: "Sauber gesäumt, passend zu Stoff und Schnitt Ihrer Hose." },
+      { heading: "Abholen", text: "Zum vereinbarten Termin bei uns in Alfter – Express auf Anfrage." },
+    ],
     name: "Hosen kürzen",
     title: "Hosen kürzen in Alfter bei Bonn & Bornheim",
     description:

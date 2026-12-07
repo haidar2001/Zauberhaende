@@ -1,5 +1,4 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Reveal } from "@/components/reveal"
+import { ChevronDown } from "lucide-react"
 import type { ServiceFaq } from "@/lib/services"
 import { WHATSAPP_URL } from "@/lib/business"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
@@ -16,25 +15,22 @@ export function FaqSection({
   return (
     <section className="py-16 bg-secondary/20 overflow-x-clip">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-light text-foreground mb-4">{title}</h2>
           <p className="text-muted-foreground text-lg">{subtitle}</p>
         </div>
 
-        <Reveal className="grid grid-cols-1 md:grid-cols-2 gap-6" stagger={60}>
-          {faqs.map((faq) => (
-            <Card
-              key={faq.question}
-              data-reveal-item
-              className="hover:shadow-lg transition-shadow duration-300"
-            >
-              <CardContent className="p-6">
-                <h3 className="font-semibold text-foreground mb-3">{faq.question}</h3>
-                <p className="text-sm text-muted-foreground">{faq.answer}</p>
-              </CardContent>
-            </Card>
+        <div className="divide-y divide-border rounded-xl border border-border bg-card">
+          {faqs.map((faq, i) => (
+            <details key={faq.question} className="group" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 md:p-5 font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <ChevronDown className="h-5 w-5 shrink-0 text-accent transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <p className="px-4 pb-4 md:px-5 md:pb-5 -mt-1 text-muted-foreground">{faq.answer}</p>
+            </details>
           ))}
-        </Reveal>
+        </div>
 
         <div data-track-position="FAQ" className="mt-10 flex flex-col items-center gap-4 text-center">
           <p className="text-lg text-foreground">
