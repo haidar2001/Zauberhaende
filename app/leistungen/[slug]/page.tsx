@@ -89,8 +89,17 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
 
       <main>
         {/* 1. Kopf: Überschrift, Kurztext und sofort Kontakt */}
-        <section data-track-position="Leistung oben" className="bg-primary text-primary-foreground py-10 md:py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section
+          data-track-position="Leistung oben"
+          className="relative overflow-hidden bg-primary text-primary-foreground py-10 md:py-16"
+        >
+          {service.photo && (
+            <>
+              <Image src={service.photo.src} alt={service.photo.alt} fill priority sizes="100vw" className="object-cover" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40" />
+            </>
+          )}
+          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav aria-label="Brotkrumen" className="text-sm text-primary-foreground/70 mb-5">
               <Link href="/" className="hover:text-primary-foreground">
                 Startseite
