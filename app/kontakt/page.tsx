@@ -1,7 +1,8 @@
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { MapPin, Phone, Mail, Clock } from "lucide-react"
+import { MapPin, Phone, Mail, Clock, Navigation as NavigationIcon } from "lucide-react"
+import { OpenStatus } from "@/components/open-status"
 import type { Metadata } from "next"
 import { WHATSAPP_URL } from "@/lib/business"
 import { RouteLink } from "@/components/route-link"
@@ -97,112 +98,116 @@ export default function KontaktPage() {
 
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24 bg-secondary/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-light text-foreground mb-6 text-balance">
-              Kontakt & Anfahrt – Änderungsschneiderei in Alfter bei Bonn
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-8 text-pretty">
-              Haben Sie Fragen? Rufen Sie uns an oder besuchen Sie uns direkt in unserem Geschäft in Alfter – ganz
-              ohne Termin. Aus Bonn sind Sie in rund 14 Minuten bei uns.
-            </p>
+      {/* Kopf: kurz und direkt */}
+      <section className="pt-10 pb-6 md:pt-16 md:pb-10 bg-secondary/20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl min-[390px]:text-4xl md:text-5xl font-light text-foreground mb-4 text-balance">
+            Kontakt & Anfahrt – Änderungsschneiderei in Alfter bei Bonn
+          </h1>
+          <p className="text-muted-foreground md:text-lg text-pretty">
+            WhatsApp, Telefon oder einfach vorbeikommen – ganz ohne Termin. Wählen Sie den Weg, der Ihnen am liebsten ist.
+          </p>
+        </div>
+      </section>
+
+      {/* Kontaktwege: WhatsApp hervorgehoben */}
+      <section data-track-position="Kontaktwege" className="py-8 md:py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            {/* WhatsApp */}
+            <div className="flex flex-col rounded-2xl border-2 border-[#25D366] bg-card p-6 shadow-md">
+              <div className="mb-6 flex items-center justify-between">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#073b1d]">
+                  <WhatsAppIcon className="h-6 w-6" />
+                </span>
+                <span className="rounded-full bg-[#25D366]/15 px-3 py-1 text-sm font-semibold text-[#128c4a]">Am einfachsten</span>
+              </div>
+              <h2 className="text-2xl font-semibold text-foreground mb-2">WhatsApp</h2>
+              <p className="text-muted-foreground mb-6">
+                Foto von Ihrem Kleidungsstück schicken – wir sagen Ihnen, was möglich ist.
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="touch-control mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 font-semibold text-[#073b1d] transition-[scale,background-color] duration-100 ease-out hover:bg-[#20bd5a] active:scale-[0.97]"
+              >
+                <WhatsAppIcon className="h-5 w-5" />
+                Foto per WhatsApp senden
+              </a>
+            </div>
+
+            {/* Telefon */}
+            <div className="flex flex-col rounded-2xl border border-border bg-card p-6">
+              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-foreground">
+                <Phone className="h-6 w-6" />
+              </span>
+              <h2 className="text-2xl font-semibold text-foreground mb-2">02222 62779</h2>
+              <OpenStatus tone="plain" className="mb-6 self-start" />
+              <a
+                href="tel:+49222262779"
+                className="touch-control mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border bg-background px-5 font-semibold text-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-muted active:scale-[0.97]"
+              >
+                <Phone className="h-5 w-5" />
+                Jetzt anrufen
+              </a>
+            </div>
+
+            {/* Vorbeikommen */}
+            <div className="flex flex-col rounded-2xl border border-border bg-card p-6">
+              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-foreground">
+                <MapPin className="h-6 w-6" />
+              </span>
+              <h2 className="text-2xl font-semibold text-foreground mb-2">Vorbeikommen</h2>
+              <p className="text-muted-foreground mb-6">
+                Holzgasse 13a, 53347 Alfter
+                <br />
+                Ohne Termin · Parkplätze vor der Tür
+              </p>
+              <RouteLink className="touch-control mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border bg-background px-5 font-semibold text-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-muted active:scale-[0.97]">
+                <NavigationIcon className="h-5 w-5" />
+                Route planen
+              </RouteLink>
+            </div>
+          </div>
+
+          {/* Öffnungszeiten und E-Mail kompakt */}
+          <div className="mt-4 md:mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground mb-3">
+                <Clock className="h-5 w-5 text-muted-foreground" />
+                Öffnungszeiten
+              </h2>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-muted-foreground">
+                <dt>Mo, Di, Do, Fr</dt>
+                <dd>10–13 &amp; 14–18 Uhr</dd>
+                <dt>Mi &amp; Sa</dt>
+                <dd>10–13 Uhr</dd>
+                <dt>So</dt>
+                <dd>geschlossen</dd>
+              </dl>
+              <p className="mt-3 text-sm text-muted-foreground">Ein Termin ist nicht notwendig.</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground mb-3">
+                <Mail className="h-5 w-5 text-muted-foreground" />
+                E-Mail
+              </h2>
+              <a
+                href="mailto:zauberhaende.alfter@gmail.com"
+                className="break-all font-medium text-foreground underline-offset-4 hover:underline"
+              >
+                zauberhaende.alfter@gmail.com
+              </a>
+              <p className="mt-2 text-sm text-muted-foreground">Für ausführliche Anfragen, gern mit mehreren Fotos.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Information */}
-      <section className="py-16">
+      {/* Anfahrt */}
+      <section className="pb-12 md:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-            {/* Address */}
-            <Card className="text-center group hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/20 transition-colors duration-300">
-                  <MapPin className="h-8 w-8 text-accent" />
-                </div>
-                <h2 className="text-xl font-semibold text-foreground mb-4">Unser Standort</h2>
-                <div className="text-muted-foreground space-y-1">
-                  <p className="font-semibold text-accent">Zauberhände Änderungsschneiderei</p>
-                  <p>Holzgasse 13a</p>
-                  <p>53347 Alfter</p>
-                  <p className="text-sm mt-4">
-                    Zentral in Alfter gelegen
-                    <br />
-                    Parkplätze vor dem Geschäft
-                  </p>
-                  <RouteLink className="mt-5 touch-control inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-primary/90 active:scale-[0.97]">
-                    Route planen
-                  </RouteLink>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Phone & Email */}
-            <Card className="text-center group hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/20 transition-colors duration-300">
-                  <Phone className="h-8 w-8 text-accent" />
-                </div>
-                <h2 className="text-xl font-semibold text-foreground mb-4">Kontaktdaten</h2>
-                <div className="text-muted-foreground space-y-3">
-                  <div className="flex items-center justify-center space-x-2">
-                    <Phone className="h-4 w-4" />
-                    <a href="tel:+49222262779" className="hover:text-accent transition-colors">
-                      02222 62779
-                    </a>
-                  </div>
-                  <div className="flex items-center justify-center space-x-2">
-                    <Mail className="h-4 w-4" />
-                    <a href="mailto:zauberhaende.alfter@gmail.com" className="hover:text-accent transition-colors">
-                      zauberhaende.alfter@gmail.com
-                    </a>
-                  </div>
-                  <div className="flex items-center justify-center space-x-2">
-                    <WhatsAppIcon className="h-4 w-4" />
-                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
-                      WhatsApp (Foto schicken)
-                    </a>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Opening Hours */}
-            <Card className="text-center group hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-8">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/20 transition-colors duration-300">
-                  <Clock className="h-8 w-8 text-accent" />
-                </div>
-                <h2 className="text-xl font-semibold text-foreground mb-4">Öffnungszeiten</h2>
-                <div className="text-muted-foreground space-y-2">
-                  <div className="flex justify-between">
-                    <span>Mo, Di, Do, Fr:</span>
-                    <span>10:00 - 13:00</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span></span>
-                    <span>14:00 - 18:00</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Mittwoch & Samstag:</span>
-                    <span>10:00 - 13:00</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Sonntag:</span>
-                    <span>Geschlossen</span>
-                  </div>
-                  <p className="text-sm mt-4 pt-2 border-t border-border">
-                    Ein Termin ist nicht notwendig
-                    <br />
-                    
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
           <div className="max-w-4xl mx-auto">
             <Card>
               <CardHeader>
@@ -258,36 +263,6 @@ export default function KontaktPage() {
                   </Link>
                 </div>
 
-                <div className="mt-8 text-center">
-                  <p className="text-muted-foreground mb-4">
-                    <strong>Kontaktieren Sie uns am besten telefonisch, per WhatsApp oder per E-Mail:</strong>
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a
-                      href="tel:+49222262779"
-                      className="inline-flex items-center justify-center px-6 py-3 bg-accent text-accent-foreground rounded-lg hover:bg-accent/90 transition-colors duration-200"
-                    >
-                      <Phone className="h-4 w-4 mr-2" />
-                      02222 62779
-                    </a>
-                    <a
-                      href={WHATSAPP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center px-6 py-3 bg-[#25D366] text-[#073b1d] font-semibold rounded-lg hover:bg-[#20bd5a] transition-colors duration-200"
-                    >
-                      <WhatsAppIcon className="h-4 w-4 mr-2" />
-                      WhatsApp
-                    </a>
-                    <a
-                      href="mailto:zauberhaende.alfter@gmail.com"
-                      className="inline-flex items-center justify-center px-6 py-3 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/80 transition-colors duration-200"
-                    >
-                      <Mail className="h-4 w-4 mr-2" />
-                      E-Mail senden
-                    </a>
-                  </div>
-                </div>
               </CardContent>
             </Card>
           </div>
