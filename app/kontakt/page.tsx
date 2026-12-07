@@ -115,15 +115,15 @@ export default function KontaktPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {/* WhatsApp */}
-            <div className="flex flex-col rounded-2xl bg-primary p-6 text-primary-foreground shadow-lg">
+            <div className="flex flex-col rounded-2xl border-2 border-[#25D366] bg-card p-6 shadow-md">
               <div className="mb-6 flex items-center justify-between">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-[#073b1d]">
                   <WhatsAppIcon className="h-6 w-6" />
                 </span>
-                <span className="rounded-full bg-primary-foreground/15 px-3 py-1 text-sm font-medium">Am einfachsten</span>
+                <span className="rounded-full bg-[#25D366]/15 px-3 py-1 text-sm font-semibold text-[#128c4a]">Am einfachsten</span>
               </div>
-              <h2 className="text-2xl font-semibold mb-2">WhatsApp</h2>
-              <p className="text-primary-foreground/80 mb-6">
+              <h2 className="text-2xl font-semibold text-foreground mb-2">WhatsApp</h2>
+              <p className="text-muted-foreground mb-6">
                 Foto von Ihrem Kleidungsstück schicken – wir sagen Ihnen, was möglich ist.
               </p>
               <a
@@ -139,14 +139,14 @@ export default function KontaktPage() {
 
             {/* Telefon */}
             <div className="flex flex-col rounded-2xl border border-border bg-card p-6">
-              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
+              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-foreground">
                 <Phone className="h-6 w-6" />
               </span>
               <h2 className="text-2xl font-semibold text-foreground mb-2">02222 62779</h2>
               <OpenStatus tone="plain" className="mb-6 self-start" />
               <a
                 href="tel:+49222262779"
-                className="touch-control mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-5 font-semibold text-accent-foreground transition-[scale] duration-100 ease-out active:scale-[0.97]"
+                className="touch-control mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border bg-background px-5 font-semibold text-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-muted active:scale-[0.97]"
               >
                 <Phone className="h-5 w-5" />
                 Jetzt anrufen
@@ -155,7 +155,7 @@ export default function KontaktPage() {
 
             {/* Vorbeikommen */}
             <div className="flex flex-col rounded-2xl border border-border bg-card p-6">
-              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-accent/10 text-accent">
+              <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background text-foreground">
                 <MapPin className="h-6 w-6" />
               </span>
               <h2 className="text-2xl font-semibold text-foreground mb-2">Vorbeikommen</h2>
@@ -164,7 +164,7 @@ export default function KontaktPage() {
                 <br />
                 Ohne Termin · Parkplätze vor der Tür
               </p>
-              <RouteLink className="touch-control mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 font-semibold text-primary-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-primary/90 active:scale-[0.97]">
+              <RouteLink className="touch-control mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border bg-background px-5 font-semibold text-foreground transition-[scale,background-color] duration-100 ease-out hover:bg-muted active:scale-[0.97]">
                 <NavigationIcon className="h-5 w-5" />
                 Route planen
               </RouteLink>
@@ -175,7 +175,7 @@ export default function KontaktPage() {
           <div className="mt-4 md:mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground mb-3">
-                <Clock className="h-5 w-5 text-accent" />
+                <Clock className="h-5 w-5 text-muted-foreground" />
                 Öffnungszeiten
               </h2>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-muted-foreground">
@@ -190,7 +190,7 @@ export default function KontaktPage() {
             </div>
             <div className="rounded-2xl border border-border bg-card p-6">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground mb-3">
-                <Mail className="h-5 w-5 text-accent" />
+                <Mail className="h-5 w-5 text-muted-foreground" />
                 E-Mail
               </h2>
               <a
