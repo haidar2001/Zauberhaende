@@ -25,7 +25,23 @@ export interface ServicePage {
   sections: ServiceSection[]
   faqs: ServiceFaq[]
   images?: ServiceImage[]
+  /** Ablauf „So gehen wir vor“; ohne Angabe wird der allgemeine Ablauf gezeigt */
+  steps?: ServiceSection[]
+  /**
+   * Titelfoto der Leistung (optional). Sobald es gesetzt ist, erscheint es automatisch
+   * als Hintergrund oben auf der Leistungsseite und als Foto-Kachel auf Startseite und Leistungsübersicht.
+   * Foto (Hochformat, ca. 1200 px breit) unter public/leistungen/ ablegen, z. B.:
+   * photo: { src: "/leistungen/hosen-kuerzen.webp", alt: "Hosensaum wird in der Schneiderei in Alfter abgesteckt" }
+   */
+  photo?: { src: string; alt: string }
 }
+
+export const defaultSteps: ServiceSection[] = [
+  { heading: "Vorbeikommen", text: "Ohne Termin in unser Geschäft in Alfter – oder vorab ein Foto per WhatsApp schicken." },
+  { heading: "Beraten & Preis", text: "Wir schauen uns Ihr Stück an, besprechen alles mit Ihnen und nennen den Preis vorab." },
+  { heading: "Wir erledigen es", text: "Sorgfältig in unserer Werkstatt – auf Wunsch auch als Express." },
+  { heading: "Abholen", text: "Zum vereinbarten Termin bei uns im Geschäft." },
+]
 
 export const priceFaq: ServiceFaq = {
   question: "Was kostet das?",
@@ -48,6 +64,12 @@ export const expressFaq: ServiceFaq = {
 export const services: ServicePage[] = [
   {
     slug: "hosen-kuerzen",
+    steps: [
+      { heading: "Vorbeikommen", text: "Ohne Termin – bringen Sie am besten die Schuhe mit, die Sie zur Hose tragen." },
+      { heading: "Abstecken", text: "Wir stecken die Länge direkt an Ihnen ab und nennen Ihnen den Preis vorab." },
+      { heading: "Kürzen", text: "Sauber gesäumt, passend zu Stoff und Schnitt Ihrer Hose." },
+      { heading: "Abholen", text: "Zum vereinbarten Termin bei uns in Alfter – Express auf Anfrage." },
+    ],
     name: "Hosen kürzen",
     title: "Hosen kürzen in Alfter bei Bonn & Bornheim",
     description:
@@ -97,6 +119,12 @@ export const services: ServicePage[] = [
   },
   {
     slug: "brautkleid-aendern",
+    steps: [
+      { heading: "Erste Anprobe", text: "Am besten mit Schuhen und Unterkleid – wir besprechen Ihre Wünsche und stecken ab." },
+      { heading: "Preis & Zeitplan", text: "Sie erfahren den Preis vorab, und wir planen alles passend zu Ihrem Hochzeitsdatum." },
+      { heading: "Sorgfältig ändern", text: "Saum, Träger, Taille oder Details – behutsam und präzise." },
+      { heading: "Zweite Anprobe & Abholen", text: "Wir prüfen den Sitz gemeinsam mit Ihnen, danach holen Sie Ihr Kleid ab." },
+    ],
     name: "Brautkleid ändern",
     title: "Brautkleid ändern lassen in Alfter bei Bonn",
     description:
@@ -141,6 +169,12 @@ export const services: ServicePage[] = [
   },
   {
     slug: "reissverschluss-ersetzen",
+    steps: [
+      { heading: "Vorbeikommen", text: "Ohne Termin – oder vorab ein Foto per WhatsApp schicken." },
+      { heading: "Passenden Reißverschluss wählen", text: "Wir suchen Länge, Farbe und Art passend zu Ihrem Kleidungsstück aus." },
+      { heading: "Einnähen", text: "Der alte Reißverschluss wird sauber ersetzt." },
+      { heading: "Abholen", text: "Zum vereinbarten Termin bei uns in Alfter – Express auf Anfrage." },
+    ],
     images: [
       {
         src: "/gallery/Vorher-Nachher-Bild-schneiderei-bonn.webp",
@@ -203,6 +237,12 @@ export const services: ServicePage[] = [
   },
   {
     slug: "leder-aenderungen",
+    steps: [
+      { heading: "Vorbeikommen oder Foto schicken", text: "Ohne Termin – oder vorab ein Foto per WhatsApp." },
+      { heading: "Begutachten", text: "Wir schauen uns Leder und Schaden an und sagen Ihnen, was möglich ist und was es kostet." },
+      { heading: "Reparieren & ändern", text: "Sorgfältige Arbeit, abgestimmt auf Ihr Leder oder Wildleder." },
+      { heading: "Abholen", text: "Zum vereinbarten Termin bei uns im Geschäft." },
+    ],
     images: [
       {
         src: "/gallery/wildleder-lammfelljacke-riss-reparatur-alfter-bonn.webp",
@@ -255,6 +295,12 @@ export const services: ServicePage[] = [
   },
   {
     slug: "textilreinigung",
+    steps: [
+      { heading: "Abgeben", text: "Ohne Termin während unserer Öffnungszeiten – Kleidung oder Teppich einfach mitbringen." },
+      { heading: "Aufnehmen", text: "Wir notieren Flecken und Besonderheiten und nennen Ihnen den Abholtermin." },
+      { heading: "Fachreinigung", text: "Ihre Stücke werden von unserer Partner-Fachreinigung gereinigt." },
+      { heading: "Abholen", text: "Sauber und fertig zum vereinbarten Termin bei uns in Alfter." },
+    ],
     name: "Textilreinigung",
     title: "Textilreinigung & Teppichreinigung in Alfter bei Bonn",
     description:
@@ -308,6 +354,12 @@ export const services: ServicePage[] = [
   },
   {
     slug: "karnevalskostueme",
+    steps: [
+      { heading: "Früh vorbeikommen", text: "Am besten rechtzeitig vor der Session – ohne Termin." },
+      { heading: "Anprobieren & abstecken", text: "Wir besprechen, was geändert oder repariert werden soll, und nennen den Preis." },
+      { heading: "Ändern & reparieren", text: "Kürzen, weiten, enger machen, Nähte und Reißverschlüsse." },
+      { heading: "Abholen", text: "Rechtzeitig zum Fest – und nach Aschermittwoch gern zur Reinigung zurück." },
+    ],
     name: "Karnevalskostüme",
     title: "Karnevalskostüm ändern & reinigen in Alfter bei Bonn",
     description:
