@@ -108,7 +108,7 @@ export function getOpenStatus({ day, minutes } = berlinNow()) {
 }
 
 /** Live-Anzeige "Jetzt geöffnet" – wird erst im Browser berechnet (keine falsche Uhrzeit aus dem Build). */
-export function OpenStatus({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+export function OpenStatus({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" | "plain" }) {
   const [status, setStatus] = useState<ReturnType<typeof getOpenStatus> | null>(null)
 
   useEffect(() => {
@@ -122,7 +122,11 @@ export function OpenStatus({ className, tone = "dark" }: { className?: string; t
       aria-live="polite"
       className={cn(
         "open-status inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium backdrop-blur",
-        tone === "dark" ? "bg-black/35 text-white" : "bg-primary-foreground/10 text-primary-foreground",
+        tone === "dark"
+          ? "bg-black/35 text-white"
+          : tone === "plain"
+            ? "bg-secondary text-foreground"
+            : "bg-primary-foreground/10 text-primary-foreground",
         // Platz reservieren und erst einblenden, wenn der Status feststeht (kein Springen)
         status ? "opacity-100" : "opacity-0",
         className,
